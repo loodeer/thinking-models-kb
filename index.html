@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>思维模型知识库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --sidebar-bg: #1e293b;
+            --sidebar-text: #94a3b8;
+            --sidebar-active: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            padding: 24px 0;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 0 24px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 16px;
+        }
+
+        .sidebar-header h1 {
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .sidebar-header p {
+            color: var(--sidebar-text);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .nav-section {
+            padding: 8px 16px;
+        }
+
+        .nav-section-title {
+            color: var(--sidebar-text);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 10px 16px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 280px;
+            padding: 40px 48px;
+            max-width: 900px;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .card h3 {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 20px 0 8px;
+            color: var(--text);
+        }
+
+        .card p, .card li {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        .card ol {
+            padding-left: 20px;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .highlight p {
+            color: #92400e;
+            font-size: 14px;
+        }
+
+        .example {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .example p {
+            color: #166534;
+            font-size: 14px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg);
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Grid for overview */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 24px 0;
+        }
+
+        .grid-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .grid-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+        }
+
+        .grid-item h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .grid-item p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .grid-item .icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        /* Steps */
+        .steps {
+            counter-reset: step;
+        }
+
+        .step {
+            counter-increment: step;
+            padding-left: 48px;
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .step::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .step h4 {
+            margin: 0 0 8px;
+        }
+
+        /* Search */
+        .search-container {
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-top: 8px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .search-result-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .search-result-item:hover {
+            background: var(--bg);
+        }
+
+        .search-result-item h4 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .search-result-item p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Mobile menu */
+        .menu-btn {
+            display: none;
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 200;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 24px 20px;
+                padding-top: 72px;
+            }
+
+            .menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Section visibility */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>思维模型知识库</h1>
+            <p>快速决策与问题解决的工具箱</p>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">开始</div>
+            <a class="nav-item active" onclick="showSection('home')">概览</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">决策类</div>
+            <a class="nav-item" onclick="showSection('first-principles')">第一性原理</a>
+            <a class="nav-item" onclick="showSection('decision-matrix')">决策矩阵</a>
+            <a class="nav-item" onclick="showSection('pareto')">二八法则</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">分析类</div>
+            <a class="nav-item" onclick="showSection('swot')">SWOT分析</a>
+            <a class="nav-item" onclick="showSection('5w1h')">5W1H分析法</a>
+            <a class="nav-item" onclick="showSection('fishbone')">鱼骨图分析</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">创新类</div>
+            <a class="nav-item" onclick="showSection('reverse')">逆向思维</a>
+            <a class="nav-item" onclick="showSection('analogy')">类比思维</a>
+            <a class="nav-item" onclick="showSection('scamper')">SCAMPER法</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">系统类</div>
+            <a class="nav-item" onclick="showSection('flywheel')">飞轮效应</a>
+            <a class="nav-item" onclick="showSection('compound')">复利效应</a>
+            <a class="nav-item" onclick="showSection('feedback')">反馈循环</a>
+        </div>
+    </nav>
+
+    <main class="main">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="page-header">
+                <h1>思维模型知识库</h1>
+                <p>收录 12 个实用思维模型，帮助你快速决策、分析问题、创新思考</p>
+            </div>
+
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="搜索思维模型..." oninput="handleSearch(this.value)">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+
+            <div class="grid">
+                <div class="grid-item" onclick="showSection('first-principles')">
+                    <div class="icon">🎯</div>
+                    <h3>决策类模型</h3>
+                    <p>第一性原理、决策矩阵、二八法则</p>
+                </div>
+                <div class="grid-item" onclick="showSection('swot')">
+                    <div class="icon">🔍</div>
+                    <h3>分析类模型</h3>
+                    <p>SWOT分析、5W1H、鱼骨图</p>
+                </div>
+                <div class="grid-item" onclick="showSection('reverse')">
+                    <div class="icon">💡</div>
+                    <h3>创新类模型</h3>
+                    <p>逆向思维、类比思维、SCAMPER</p>
+                </div>
+                <div class="grid-item" onclick="showSection('flywheel')">
+                    <div class="icon">⚙️</div>
+                    <h3>系统类模型</h3>
+                    <p>飞轮效应、复利效应、反馈循环</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>如何使用这个知识库？</h2>
+                <h3>按场景快速查找</h3>
+                <div class="steps">
+                    <div class="step">
+                        <h4>遇到决策困难？</h4>
+                        <p>用「决策矩阵」量化比较，或用「第一性原理」回到本质思考</p>
+                    </div>
+                    <div class="step">
+                        <h4>需要分析问题？</h4>
+                        <p>用「SWOT」全面评估，或用「鱼骨图」找根本原因</p>
+                    </div>
+                    <div class="step">
+                        <h4>想要创新突破？</h4>
+                        <p>用「逆向思维」反过来想，或用「SCAMPER」系统改造</p>
+                    </div>
+                    <div class="step">
+                        <h4>规划长期成长？</h4>
+                        <p>用「飞轮效应」设计正循环，用「复利效应」坚持积累</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第一性原理 -->
+        <section id="first-principles" class="section">
+            <div class="page-header">
+                <h1>第一性原理</h1>
+                <p>回到事物最基本的真理，从本质出发推理</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>回到事物最基本的真理，从本质出发推理，而不是依赖类比或经验。剥离所有假设和传统做法，从基础事实重新构建解决方案。</p>
+            </div>
+
+            <div class="card">
+                <h2>怎么用</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h4>明确你要解决的问题</h4>
+                        <p>清晰定义你想要解决的核心问题</p>
+                    </div>
+                    <div class="step">
+                        <h4>问自己：这个问题最基础的事实是什么？</h4>
+                        <p>剥离所有假设，找到最根本的真相</p>
+                    </div>
+                    <div class="step">
+                        <h4>剥离所有假设和传统做法</h4>
+                        <p>质疑每一个"理所当然"的前提</p>
+                    </div>
+                    <div class="step">
+                        <h4>从基础事实重新构建解决方案</h4>
+                        <p>基于本质真相，设计全新的路径</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>适用场景</h2>
+                <ul>
+                    <li>创新突破时</li>
+                    <li>行业惯例看起来不合理时</li>
+                    <li>想找到颠覆性解决方案时</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>经典案例</h2>
+                <div class="example">
+                    <p><strong>马斯克造火箭：</strong>传统思维说火箭很贵，第一性原理问"火箭的原材料成本是多少？"→ 发现材料成本只有火箭价格的2% → 自己造可以大幅降低成本。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 决策矩阵 -->
+        <section id="decision-matrix" class="section">
+            <div class="page-header">
+                <h1>决策矩阵</h1>
+                <p>把多个选项按多个标准打分，量化比较后做出理性选择</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>把多个选项按多个标准打分，量化比较后做出理性选择。用数据支撑决策，避免拍脑袋。</p>
+            </div>
+
+            <div class="card">
+                <h2>怎么用</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h4>列出所有可选方案</h4>
+                        <p>把你正在考虑的所有选项都列出来</p>
+                    </div>
+                    <div class="step">
+                        <h4>确定评估标准（3-5个）</h4>
+                        <p>选择对你最重要的几个维度</p>
+                    </div>
+                    <div class="step">
+                        <h4>给每个标准分配权重</h4>
+                        <p>根据重要性分配百分比，总和为100%</p>
+                    </div>
+                    <div class="step">
+                        <h4>给每个方案打分（1-10）</h4>
+                        <p>在每个标准上给各方案打分</p>
+                    </div>
+                    <div class="step">
+                        <h4>计算加权总分，选最高分</h4>
+                        <p>权重 × 分数，求和后选择得分最高的</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>示例：选工作机会</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>标准</th>
+                            <th>权重</th>
+                            <th>公司A</th>
+                            <th>公司B</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>薪资</td>
+                            <td>30%</td>
+                            <td>8</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>成长空间</td>
+                            <td>35%</td>
+                            <td>6</td>
+                            <td>9</td>
+                        </tr>
+                        <tr>
+                            <td>工作生活平衡</td>
+                            <td>20%</td>
+                            <td>7</td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td>地理位置</td>
+                            <td>15%</td>
+                            <td>9</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td><strong>加权总分</strong></td>
+                            <td></td>
+                            <td><strong>7.15</strong></td>
+                            <td><strong>6.65</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 二八法则 -->
+        <section id="pareto" class="section">
+            <div class="page-header">
+                <h1>二八法则（帕累托法则）</h1>
+                <p>80%的结果来自20%的原因</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>80%的结果来自20%的原因。找到那关键的20%，集中精力，事半功倍。</p>
+            </div>
+
+            <div class="card">
+                <h2>怎么用</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h4>列出你正在做的所有事情</h4>
+                        <p>把你的时间、精力投入都列出来</p>
+                    </div>
+                    <div class="step">
+                        <h4>分析哪些事情产生了主要成果</h4>
+                        <p>找到产出最高的那20%</p>
+                    </div>
+                    <div class="step">
+                        <h4>集中精力在高产出事情上</h4>
+                        <p>把更多时间分配给关键少数</p>
+                    </div>
+                    <div class="step">
+                        <h4>减少或委托低产出事情</h4>
+                        <p>对于低效的事情，删减或交给别人</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>适用场景</h2>
+                <ul>
+                    <li>时间管理</li>
+                    <li>业务增长分析</li>
+                    <li>客户分类</li>
+                    <li>学习重点选择</li>
+                </ul>
+
+                <div class="highlight">
+                    <p><strong>关键提醒：</strong>二八不是精确比例，是提醒你找关键少数。可能需要多轮筛选（20%中的20%），定期重新评估，关键因素会变化。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SWOT分析 -->
+        <section id="swot" class="section">
+            <div class="page-header">
+                <h1>SWOT分析</h1>
+                <p>从优势、劣势、机会、威胁四个维度全面分析</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>从优势、劣势、机会、威胁四个维度全面分析一个事物，兼顾内部因素和外部环境。</p>
+            </div>
+
+            <div class="card">
+                <h2>怎么用</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>正面</th>
+                            <th>负面</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>内部</strong></td>
+                            <td>Strengths（优势）：我们有什么强项？</td>
+                            <td>Weaknesses（劣势）：我们有什么短板？</td>
+                        </tr>
+                        <tr>
+                            <td><strong>外部</strong></td>
+                            <td>Opportunities（机会）：外部有什么利好？</td>
+                            <td>Threats（威胁）：外部有什么风险？</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>示例：个人副业SWOT</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>正面</th>
+                            <th>负面</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>内部</strong></td>
+                            <td>优势：有写作能力、行业经验丰富</td>
+                            <td>劣势：时间有限、不懂运营</td>
+                        </tr>
+                        <tr>
+                            <td><strong>外部</strong></td>
+                            <td>机会：公众号流量扶持、知识付费增长</td>
+                            <td>威胁：竞争激烈、平台规则变化</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>适用场景</h2>
+                <ul>
+                    <li>个人职业规划</li>
+                    <li>项目可行性分析</li>
+                    <li>竞争分析</li>
+                    <li>产品定位</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 5W1H -->
+        <section id="5w1h" class="section">
+            <div class="page-header">
+                <h1>5W1H分析法</h1>
+                <p>通过6个问题全面理解一件事</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>通过6个问题全面理解一件事：What、Why、Who、When、Where、How。</p>
+            </div>
+
+            <div class="card">
+                <h2>怎么用</h2>
+                <ul>
+                    <li><strong>What</strong>：是什么？目标是什么？</li>
+                    <li><strong>Why</strong>：为什么做？动机是什么？</li>
+                    <li><strong>Who</strong>：谁来做？谁受益？</li>
+                    <li><strong>When</strong>：什么时候做？截止时间？</li>
+                    <li><strong>Where</strong>：在哪里做？渠道是什么？</li>
+                    <li><strong>How</strong>：怎么做？用什么方法？</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>适用场景</h2>
+                <ul>
+                    <li>快速了解一个新项目</li>
+                    <li>采访或调研</li>
+                    <li>问题诊断</li>
+                    <li>计划制定</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 鱼骨图 -->
+        <section id="fishbone" class="section">
+            <div class="page-header">
+                <h1>鱼骨图分析（因果图）</h1>
+                <p>把问题的可能原因分类梳理，找到根本原因</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>像鱼骨头一样，把问题的可能原因分类梳理，找到根本原因。</p>
+            </div>
+
+            <div class="card">
+                <h2>怎么用</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h4>把问题写在"鱼头"位置</h4>
+                        <p>明确你要分析的核心问题</p>
+                    </div>
+                    <div class="step">
+                        <h4>画出主骨（大分类）</h4>
+                        <p>用6M分类法确定分析维度</p>
+                    </div>
+                    <div class="step">
+                        <h4>在每个分类下brainstorm可能原因</h4>
+                        <p>尽可能多地列出可能原因</p>
+                    </div>
+                    <div class="step">
+                        <h4>对每个原因追问"为什么"</h4>
+                        <p>深挖根本原因</p>
+                    </div>
+                    <div class="step">
+                        <h4>找到最根本的原因</h4>
+                        <p>确定需要解决的核心问题</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>常见分类（6M）</h2>
+                <ul>
+                    <li><strong>Man</strong>（人）：技能、态度、人员配置</li>
+                    <li><strong>Machine</strong>（机器/工具）：设备、软件</li>
+                    <li><strong>Material</strong>（材料/资源）：数据、信息</li>
+                    <li><strong>Method</strong>（方法）：流程、标准</li>
+                    <li><strong>Measurement</strong>（测量）：指标、评估</li>
+                    <li><strong>Mother Nature</strong>（环境）：市场、政策</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 逆向思维 -->
+        <section id="reverse" class="section">
+            <div class="page-header">
+                <h1>逆向思维</h1>
+                <p>反过来想，先想怎么失败，然后避免</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>反过来想。不想着怎么成功，先想怎么一定会失败，然后避免那些事。</p>
+            </div>
+
+            <div class="card">
+                <h2>怎么用</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h4>明确你的目标</h4>
+                        <p>清楚你想要达成什么</p>
+                    </div>
+                    <div class="step">
+                        <h4>问："怎样才能确保失败？"</h4>
+                        <p>列出所有会导致失败的因素</p>
+                    </div>
+                    <div class="step">
+                        <h4>逐一避免这些因素</h4>
+                        <p>把失败因素变成检查清单</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>适用场景</h2>
+                <ul>
+                    <li>风险评估</li>
+                    <li>提高质量</li>
+                    <li>投资决策</li>
+                </ul>
+
+                <div class="example">
+                    <p><strong>查理·芒格：</strong>"告诉我我会死在哪里，我就不去那里。"想成功？先研究失败案例。想健康？先研究什么会致病。想投资赚钱？先研究怎么一定会亏钱。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 类比思维 -->
+        <section id="analogy" class="section">
+            <div class="page-header">
+                <h1>类比思维</h1>
+                <p>把陌生问题映射到已知领域，借用其他领域的解决方案</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>把陌生问题映射到已知领域，借用其他领域的解决方案。</p>
+            </div>
+
+            <div class="card">
+                <h2>怎么用</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h4>明确你要解决的问题</h4>
+                        <p>清晰定义核心问题</p>
+                    </div>
+                    <div class="step">
+                        <h4>问："这个问题像什么？"</h4>
+                        <p>在其他领域找到类似结构</p>
+                    </div>
+                    <div class="step">
+                        <h4>借鉴那个领域的解决方案</h4>
+                        <p>看看别人怎么解决类似问题</p>
+                    </div>
+                    <div class="step">
+                        <h4>调整适配到你的场景</h4>
+                        <p>根据实际情况修改方案</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>示例</h2>
+                <ul>
+                    <li>Netflix推荐系统 ← 音乐推荐的类比</li>
+                    <li>共享经济 ← 图书馆借阅的类比</li>
+                    <li>敏捷开发 ← 小步快跑的类比</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SCAMPER -->
+        <section id="scamper" class="section">
+            <div class="page-header">
+                <h1>SCAMPER法</h1>
+                <p>7种改造现有产品/服务的思路</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>7种改造现有产品/服务的思路：替代、合并、调整、修改、挪用、消除、重排。</p>
+            </div>
+
+            <div class="card">
+                <h2>怎么用</h2>
+                <ul>
+                    <li><strong>S</strong>ubstitute（替代）：能用什么替代？</li>
+                    <li><strong>C</strong>ombine（合并）：能和什么组合？</li>
+                    <li><strong>A</strong>dapt（调整）：能怎么调整适配？</li>
+                    <li><strong>M</strong>odify（修改）：能放大/缩小/改变什么？</li>
+                    <li><strong>P</strong>ut to other uses（挪用）：能用在其他场景吗？</li>
+                    <li><strong>E</strong>liminate（消除）：能去掉什么？</li>
+                    <li><strong>R</strong>everse（重排）：能颠倒顺序吗？</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>示例：改进外卖体验</h2>
+                <ul>
+                    <li>替代：用机器人替代骑手？</li>
+                    <li>合并：外卖+跑腿服务？</li>
+                    <li>调整：调整配送时间窗口？</li>
+                    <li>修改：加大份量选项？</li>
+                    <li>挪用：外卖包装变成收纳盒？</li>
+                    <li>消除：去掉小票，电子化？</li>
+                    <li>重排：先选送达时间再选餐？</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 飞轮效应 -->
+        <section id="flywheel" class="section">
+            <div class="page-header">
+                <h1>飞轮效应</h1>
+                <p>一开始推很费力，一旦转起来越转越快</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>一开始推很费力，但一旦转起来，每一份努力都在加速整个系统，越转越快。</p>
+            </div>
+
+            <div class="card">
+                <h2>怎么用</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h4>识别关键环节</h4>
+                        <p>找到你的业务/成长中的关键要素</p>
+                    </div>
+                    <div class="step">
+                        <h4>找到正向循环关系</h4>
+                        <p>发现它们之间如何相互促进</p>
+                    </div>
+                    <div class="step">
+                        <h4>先推动第一步</h4>
+                        <p>集中力量突破最难的初始阶段</p>
+                    </div>
+                    <div class="step">
+                        <h4>持续投入</h4>
+                        <p>坚持到飞轮转起来</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>经典案例</h2>
+                <div class="example">
+                    <p><strong>亚马逊飞轮：</strong>更多商品 → 更好体验 → 更多用户 → 更多卖家 → 更低成本 → 更低价格 → 更好体验...</p>
+                </div>
+                <div class="example">
+                    <p><strong>个人成长飞轮：</strong>输出内容 → 获得反馈 → 改进能力 → 更好内容 → 更大影响力 → 更多机会...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 复利效应 -->
+        <section id="compound" class="section">
+            <div class="page-header">
+                <h1>复利效应</h1>
+                <p>微小的持续改进，经过时间积累产生巨大差异</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>微小的持续改进，经过时间积累，会产生巨大的差异。</p>
+            </div>
+
+            <div class="card">
+                <h2>数学表达</h2>
+                <div class="highlight">
+                    <p>每天进步1%，一年后：1.01^365 = <strong>37.78倍</strong></p>
+                    <p>每天退步1%，一年后：0.99^365 = <strong>0.03倍</strong></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>适用场景</h2>
+                <ul>
+                    <li>学习新技能</li>
+                    <li>投资理财</li>
+                    <li>人脉积累</li>
+                    <li>内容创作</li>
+                </ul>
+
+                <div class="highlight">
+                    <p><strong>关键提醒：</strong>复利前期增长很慢，容易放弃。核心是"不中断"。选择对的方向比速度更重要。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 反馈循环 -->
+        <section id="feedback" class="section">
+            <div class="page-header">
+                <h1>反馈循环</h1>
+                <p>系统的输出反过来影响输入</p>
+            </div>
+
+            <div class="card">
+                <h2>是什么</h2>
+                <p>系统的输出会反过来影响输入，形成正循环（增强）或负循环（平衡）。</p>
+            </div>
+
+            <div class="card">
+                <h2>两种类型</h2>
+                <ul>
+                    <li><strong>正反馈循环</strong>：越来越好或越来越差（雪球效应）</li>
+                    <li><strong>负反馈循环</strong>：自动调节回平衡状态（恒温器）</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>怎么用</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h4>画出系统的各个环节</h4>
+                        <p>理清系统中各要素的关系</p>
+                    </div>
+                    <div class="step">
+                        <h4>找到反馈环节</h4>
+                        <p>哪些环节会反馈回来影响其他环节</p>
+                    </div>
+                    <div class="step">
+                        <h4>设计正反馈循环</h4>
+                        <p>用于增长和放大效果</p>
+                    </div>
+                    <div class="step">
+                        <h4>设置负反馈保护</h4>
+                        <p>防止系统失控</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>示例</h2>
+                <div class="example">
+                    <p><strong>正反馈：</strong>用户好评 → 更多曝光 → 更多用户 → 更多好评</p>
+                </div>
+                <div class="example">
+                    <p><strong>负反馈：</strong>体温升高 → 出汗 → 体温下降 → 停止出汗</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer">
+            <p>思维模型知识库 · 帮助快速决策与问题解决</p>
+        </div>
+    </main>
+
+    <script>
+        // Section navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            // Show target section
+            document.getElementById(sectionId).classList.add('active');
+            // Update nav active state
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            event.target.classList.add('active');
+            // Close mobile menu
+            document.querySelector('.sidebar').classList.remove('open');
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile menu toggle
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('open');
+        }
+
+        // Search functionality
+        const searchData = [
+            { id: 'first-principles', title: '第一性原理', desc: '回到事物最基本的真理，从本质出发推理' },
+            { id: 'decision-matrix', title: '决策矩阵', desc: '把多个选项按多个标准打分，量化比较' },
+            { id: 'pareto', title: '二八法则', desc: '80%的结果来自20%的原因' },
+            { id: 'swot', title: 'SWOT分析', desc: '从优势、劣势、机会、威胁四个维度分析' },
+            { id: '5w1h', title: '5W1H分析法', desc: '通过6个问题全面理解一件事' },
+            { id: 'fishbone', title: '鱼骨图分析', desc: '把问题的可能原因分类梳理' },
+            { id: 'reverse', title: '逆向思维', desc: '反过来想，先想怎么失败' },
+            { id: 'analogy', title: '类比思维', desc: '把陌生问题映射到已知领域' },
+            { id: 'scamper', title: 'SCAMPER法', desc: '7种改造现有产品/服务的思路' },
+            { id: 'flywheel', title: '飞轮效应', desc: '一开始推很费力，一旦转起来越转越快' },
+            { id: 'compound', title: '复利效应', desc: '微小的持续改进产生巨大差异' },
+            { id: 'feedback', title: '反馈循环', desc: '系统的输出反过来影响输入' },
+        ];
+
+        function handleSearch(query) {
+            const results = document.getElementById('searchResults');
+            if (!query) {
+                results.style.display = 'none';
+                return;
+            }
+
+            const filtered = searchData.filter(item =>
+                item.title.includes(query) || item.desc.includes(query)
+            );
+
+            if (filtered.length === 0) {
+                results.innerHTML = '<div class="search-result-item"><p>没有找到匹配的结果</p></div>';
+            } else {
+                results.innerHTML = filtered.map(item => `
+                    <div class="search-result-item" onclick="showSection('${item.id}'); document.getElementById('searchResults').style.display='none';">
+                        <h4>${item.title}</h4>
+                        <p>${item.desc}</p>
+                    </div>
+                `).join('');
+            }
+            results.style.display = 'block';
+        }
+
+        // Close search when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-container')) {
+                document.getElementById('searchResults').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
